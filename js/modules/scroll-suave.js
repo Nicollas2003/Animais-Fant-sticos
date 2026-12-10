@@ -1,22 +1,34 @@
 // LINKS INTERNOS
-export default function initScrollSuave() {
-  const linksInternos = document.querySelectorAll('.menu a[href^="#"]');
+export default class ScrollSuave {
+  constructor(links, options) {
+    this.linksInternos = document.querySelectorAll(links);
+    if (options === undefined) {
+      this.options = { behavior: "smooth", block: "start" };
+    } else {
+      this.options = options;
+    }
+    this.scrollToSection = this.scrollToSection.bind(this)
+  }
 
-  function scrollToSection(e) {
+  scrollToSection(e) {
     e.preventDefault();
     // Pegando o atributo href
     const href = e.currentTarget.getAttribute("href");
-
     const section = document.querySelector(href);
-
     // Faz o movimento acontecer
-    section.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
+    section.scrollIntoView(this.options);
+  }
+
+  addLinkEvent() {
+    this.linksInternos.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        this.scrollToSection(e);
+      });
     });
   }
 
-  linksInternos.forEach((link) => {
-    link.addEventListener("click", scrollToSection);
-  });
+  init() {
+    this.addLinkEvent();
+    return this
+  }
 }
