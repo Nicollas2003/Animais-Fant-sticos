@@ -1,6 +1,6 @@
 import ScrollSuave from "./modules/scroll-suave.js";
+import Accordion from "./modules/accordion.js";
 import initAnimaScroll from "./modules/animacao-scroll.js";
-import initAccordion from "./modules/accordion.js";
 import initTabNav from "./modules/tab-nav.js";
 import abModal from "./modules/modal.js";
 import initTooltip from "./modules/tooltip.js";
@@ -12,9 +12,11 @@ import fetchBitcoin from "./modules/fetchBitcoin.js";
 const scrollSuave = new ScrollSuave("[data-menu='suave'] a[href^='#']");
 scrollSuave.init();
 
+const accordion = new Accordion('[data-anime="accordion"] dt');
+accordion.init();
+
 initDropDownMenu();
 initAnimaScroll();
-initAccordion();
 initTabNav();
 abModal();
 initTooltip();
