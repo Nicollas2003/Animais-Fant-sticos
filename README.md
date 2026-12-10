@@ -1,1 +1,1 @@
-#Projeto feito no curso do Origamid!
+# Projeto feito no curso Origamid
