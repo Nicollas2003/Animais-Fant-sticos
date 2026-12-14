@@ -1,9 +1,9 @@
 import ScrollSuave from "./modules/scroll-suave.js";
 import Accordion from "./modules/accordion.js";
 import TabNav from "./modules/tab-nav.js";
+import Tooltip from "./modules/tooltip.js";
 import initAnimaScroll from "./modules/animacao-scroll.js";
 import Modal from "./modules/modal.js";
-import initTooltip from "./modules/tooltip.js";
 import initDropDownMenu from "./modules/dropdown-menu.js";
 import initFuncionamento from "./modules/funcionamento.js";
 import initFetchAnimais from "./modules/fetchAnimais.js";
@@ -21,9 +21,11 @@ tabNav.init()
 const modal = new Modal("[data-modal=abrir]",".fechar",".modal-container")
 modal.init()
 
+const tooltip = new Tooltip("[data-tooltip]")
+tooltip.init()
+
 initDropDownMenu();
 initAnimaScroll();
-initTooltip();
 initFuncionamento();
 initFetchAnimais();
 fetchBitcoin();
