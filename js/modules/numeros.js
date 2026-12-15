@@ -1,18 +1,50 @@
-export default function initAnimaNumeros() {}
+export default class AnimaNumeros {
+  constructor(numeros, observerTarget, observerClass) {
+    this.numeros = document.querySelectorAll(numeros);
+    this.observerTarget = document.querySelector(observerTarget);
+    this.observerClass = observerClass;
 
-const numeros = document.querySelectorAll("[data-numero]");
+    this.handleMutation = this.handleMutation.bind(this)
+  }
 
-numeros.forEach((numero) => {
-  const valor = +numero.innerText;
-  const incremento = Math.floor(valor / 100);
+  // Recebe um elemento do Dom, com número em seu texto
+  // incrementa a partir de 0 até o número final
+  static incrementarNumero(numero) {
+    const total = +numero.innerText;
+    const incremento = Math.floor(total / 100);
+    let start = 0;
+    const timer = setInterval(() => {
+      start += incremento;
+      numero.innerText = start;
+      if (start >= total) {
+        numero.innerText = start;
+        clearInterval(timer);
+      }
+    }, 25 * Math.random());
+  }
 
-  let comeco = 0;
-  const timer = setInterval(() => {
-    comeco += incremento;
-    numero.innerText = comeco;
-    if (comeco > valor) {
-      numero.innerText = valor;
-      clearInterval(timer);
+  // Ativa incrementar número para cada número selecionado do dom
+  animaNumeros() {
+    this.numeros.forEach((numero) => {
+      this.constructor.incrementarNumero(numero)
+    });
+  }
+
+  handleMutation(mutation) {
+    if (mutation[0].target.classList.contains(this.observerClass)) {
+      this.observer.disconnect();
+      this.animaNumeros();
     }
-  }, 25 * Math.random());
-});
+  }
+
+  addMutationObserver() {
+    this.observer = new MutationObserver(this.handleMutation);
+    this.observer.observe(this.observerTarget, { attributes: true });
+  }
+
+  init() {
+    if (this.numeros.length && this.observerTarget)
+      this.addMutationObserver();
+    return this
+  }
+}
