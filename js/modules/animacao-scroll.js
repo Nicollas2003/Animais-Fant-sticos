@@ -1,18 +1,24 @@
 // ANIMAÇÃO AO SCROLAR A PAGINA
-export default function initAnimaScroll() {
-  const sections = document.querySelectorAll('[data-anime="scroll"]');
-  const windowMetade = window.innerHeight * 0.64;
+export default class ScrollAnima {
+  constructor(sections) {
+    this.sections = document.querySelectorAll(sections);
+    this.windowMetade = window.innerHeight * 0.64;
 
-  function animaScroll() {
-    sections.forEach((section) => {
-      const sectionTop = section.getBoundingClientRect().top - windowMetade;
+    this.animaScroll = this.animaScroll.bind(this)
+  }
+
+  animaScroll() {
+    this.sections.forEach((section) => {
+      const sectionTop =
+        section.getBoundingClientRect().top - this.windowMetade;
       if (sectionTop < 0) {
         section.classList.add("ativo");
       }
     });
   }
 
-  window.addEventListener("scroll", animaScroll);
-
-  animaScroll();
+  init() {
+    this.animaScroll()
+    window.addEventListener("scroll", this.animaScroll);
+  }
 }
