@@ -2,7 +2,7 @@ import ScrollSuave from "./modules/scroll-suave.js";
 import Accordion from "./modules/accordion.js";
 import TabNav from "./modules/tab-nav.js";
 import Tooltip from "./modules/tooltip.js";
-import initAnimaScroll from "./modules/animacao-scroll.js";
+import ScrollAnima from "./modules/animacao-scroll.js";
 import Modal from "./modules/modal.js";
 import fetchAnimais from "./modules/fetchAnimais.js";
 import fetchBitcoin from "./modules/fetchBitcoin.js";
@@ -24,8 +24,10 @@ modal.init()
 const tooltip = new Tooltip("[data-tooltip]")
 tooltip.init()
 
+const scrollAnima = new ScrollAnima('[data-anime="scroll"]')
+scrollAnima.init()
+
 fetchAnimais("../animaisApi.json", ".numeros-grid");
 fetchBitcoin("https:://blockchain.info/ticker", ".btc-preco");
 initDropDownMenu();
-initAnimaScroll();
 initFuncionamento();
