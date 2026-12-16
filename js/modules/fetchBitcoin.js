@@ -1,4 +1,4 @@
-export default function initFetchBitcoin() {
+export default function fetchBitcoin(url, target) {
   async function fetchBitcoin() {
     try {
       const site = await fetch("https://blockchain.info/ticker");
