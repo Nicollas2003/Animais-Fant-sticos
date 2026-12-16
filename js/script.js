@@ -6,7 +6,7 @@ import initAnimaScroll from "./modules/animacao-scroll.js";
 import Modal from "./modules/modal.js";
 import initDropDownMenu from "./modules/dropdown-menu.js";
 import initFuncionamento from "./modules/funcionamento.js";
-import initFetchAnimais from "./modules/fetchAnimais.js";
+import fetchAnimais from "./modules/fetchAnimais.js";
 import fetchBitcoin from "./modules/fetchBitcoin.js";
 
 const scrollSuave = new ScrollSuave("[data-menu='suave'] a[href^='#']");
@@ -24,8 +24,8 @@ modal.init()
 const tooltip = new Tooltip("[data-tooltip]")
 tooltip.init()
 
+fetchAnimais("../animaisApi.json", ".numeros-grid");
 initDropDownMenu();
 initAnimaScroll();
 initFuncionamento();
-initFetchAnimais();
 fetchBitcoin();
