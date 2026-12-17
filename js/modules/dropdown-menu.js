@@ -1,30 +1,24 @@
-export default function initDropDownMenu() {}
+export default class DropdownMenu {
+  constructor(dropdown) {
+    this.dropdownMenus = document.querySelectorAll(dropdown)
+    this.handleClick = this.handleClick.bind(this)
+  }
 
-const dropdownMenus = document.querySelectorAll("[data-dropdown]");
+  handleClick(e){
+    e.preventDefault()
+    this.classList.add("active")
+  }
 
-dropdownMenus.forEach((menu) => {
-  ["touchstart", "click"].forEach((userEvent) => {
-    menu.addEventListener(userEvent, handleClick);
-  });
-});
+  addDropdownMenuEvent(){
+    this.dropdownMenus.forEach(menu => {
+      ["touchstart", "click"].forEach(userEvent => {
+        menu.addEventListener(userEvent, this.handleClick)
+      })
+    })
+  }
 
-function handleClick(e) {
-  e.preventDefault();
-  this.classList.add("ativo");
-  outsideClick(this, () => {
-    this.classList.remove("ativo");
-  });
-}
-
-function outsideClick(element, callback) {
-  const html = document.documentElement;
-  html.addEventListener("click", handleOutsideClick);
-  element.setAttribute("data-outside");
-
-  function handleOutsideClick(event) {
-    if (!element.contains(event.target)) {
-      html.removeEventListener("click", handleOutsideClick);
-      callback();
-    }
+  init(){
+    this.addDropdownMenuEvent()
+    return this
   }
 }
