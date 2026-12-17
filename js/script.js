@@ -6,7 +6,7 @@ import ScrollAnima from "./modules/animacao-scroll.js";
 import Modal from "./modules/modal.js";
 import fetchAnimais from "./modules/fetchAnimais.js";
 import fetchBitcoin from "./modules/fetchBitcoin.js";
-import initDropDownMenu from "./modules/dropdown-menu.js";
+import DropdownMenu from "./modules/dropdown-menu.js";
 import initFuncionamento from "./modules/funcionamento.js";
 
 const scrollSuave = new ScrollSuave("[data-menu='suave'] a[href^='#']");
@@ -27,7 +27,9 @@ tooltip.init()
 const scrollAnima = new ScrollAnima('[data-anime="scroll"]')
 scrollAnima.init()
 
+const dropdownMenu = new DropdownMenu("[data-dropdown]")
+scrollAnima.init()
+
 fetchAnimais("../animaisApi.json", ".numeros-grid");
 fetchBitcoin("https:://blockchain.info/ticker", ".btc-preco");
-initDropDownMenu();
 initFuncionamento();
